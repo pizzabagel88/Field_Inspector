@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'screens/camera_screen.dart';
 import 'screens/settings_screen.dart';
 
@@ -30,8 +31,20 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  static const _platform = MethodChannel('com.example.field_inspector/gallery');
   int _selectedIndex = 0;
   int _cameraRevision = 0;
+
+  Future<void> _openGallery() async {
+    try {
+      await _platform.invokeMethod<void>('openGallery');
+    } on PlatformException {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the gallery')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +55,10 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
+          if (index == 1) {
+            _openGallery();
+            return;
+          }
           setState(() {
             if (index == 0 && _selectedIndex != 0) {
               _cameraRevision++;
@@ -53,6 +70,10 @@ class _MainScreenState extends State<MainScreen> {
           NavigationDestination(
             icon: Icon(Icons.camera_alt),
             label: 'Camera',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.photo_library),
+            label: 'Gallery',
           ),
           NavigationDestination(
             icon: Icon(Icons.settings),

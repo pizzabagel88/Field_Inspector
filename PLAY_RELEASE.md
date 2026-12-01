@@ -27,7 +27,7 @@ flutter test
 flutter build appbundle --release
 ```
 
-The expected file is `build/app/outputs/bundle/release/app-release.aab`. On this Windows machine, Flutter is configured to use a local JDK 17 because Android Studio's bundled Java 25.0.3 is incompatible with the project's Gradle 8.14 wrapper. A debug APK and signed release AAB built successfully with JDK 17. If Flutter loses that setting, run `flutter config --jdk-dir="<JDK 17 directory>"` and verify it with `flutter doctor -v`. Review and accept any outstanding Android SDK licenses locally. Use **Play App Signing** when creating the app in Play Console.
+The expected file is `build/app/outputs/bundle/release/app-release.aab`. The project uses Gradle 9.1.0, Android Gradle Plugin 9.0.1, and built-in Kotlin. On this Windows machine, Flutter is configured to use a local JDK 17. If Flutter loses that setting, run `flutter config --jdk-dir="<JDK 17 directory>"` and verify it with `flutter doctor -v`. Review and accept any outstanding Android SDK licenses locally. Use **Play App Signing** when creating the app in Play Console.
 
 Before upload, inspect the release AAB's final application ID, version code, target SDK, and merged permissions. Do not upload a bundle whose ID differs from the Play Console app.
 

@@ -35,7 +35,7 @@ Field Inspector is a camera app designed for field work, documentation, and proj
 ### Gallery Integration
 - **Automatic Gallery Saving**: Photos save to device gallery in "Field Inspector" album
 - **Gallery Button**: Quick access to device gallery from camera screen
-- **Samsung Camera-Style Layout**: Intuitive gallery button left of centered shutter
+- **Camera Layout**: Centered shutter with Gallery in the bottom navigation
 
 ### Settings & Persistence
 - **Persistent Configuration**: All settings saved between sessions

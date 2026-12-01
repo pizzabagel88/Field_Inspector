@@ -30,7 +30,7 @@ A professional Flutter camera app designed for field work and documentation. Ins
 ### Gallery Integration
 - **Automatic Gallery Saving**: Photos save to device gallery in "Field Inspector" album
 - **Gallery Button**: Quick access to device gallery from camera screen
-- **Samsung Camera-Style Layout**: Gallery button left of centered shutter
+- **Camera Layout**: Centered shutter with Gallery in the bottom navigation
 
 ### Settings & Persistence
 - **Persistent Configuration**: All settings saved between sessions
@@ -135,7 +135,7 @@ For the current release checklist, see `PLAY_RELEASE.md`. `STORE_LISTING.md` con
 - **Flash Control**: Tap the flash icon (left) to cycle through off/auto/on
 - **Switch Camera**: Tap the flip icon (right) to switch between front/back cameras
 - **Zoom**: Pinch the screen to zoom in/out
-- **Gallery Access**: Tap the gallery button (left of shutter) to open device gallery
+- **Gallery Access**: Tap Gallery in the bottom navigation to open the device gallery
 - **Annotations**: View real-time annotations at the bottom of the screen
 - **Photo Saving**: Photos automatically save to device gallery with embedded annotations
 
@@ -154,7 +154,7 @@ For the current release checklist, see `PLAY_RELEASE.md`. `STORE_LISTING.md` con
 ### Gallery Integration
 - Photos save to `Pictures/Field Inspector/` folder
 - Annotations are permanently embedded in saved images
-- Gallery button opens device gallery in viewing mode
+- Gallery tab opens the device gallery in viewing mode
 - Images preserve capture orientation (vertical/horizontal)
 
 ## 🔐 Permissions
@@ -176,7 +176,7 @@ Camera permission is requested by the camera feature. Optional foreground locati
 - **Language**: Dart 3.13.1
 - **Target SDK**: Android 16 (API 36)
 - **Min SDK**: Android 8.0 (API 26)
-- **Build Tools**: Gradle 8.14.0, AGP 8.11.1, Kotlin 2.2.20
+- **Build Tools**: Gradle 9.1.0, AGP 9.0.1, Kotlin 2.3.20
 - **Architecture**: Clean Architecture with separation of concerns
 - **Android Namespace**: com.fieldinspector.app (confirm the Play application ID in `android/app/build.gradle`)
 

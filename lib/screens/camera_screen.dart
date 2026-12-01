@@ -374,20 +374,6 @@ class _CameraScreenState extends State<CameraScreen> {
     }
   }
 
-  Future<void> _openGallery() async {
-    try {
-      // Use native Android intent to open gallery in viewing mode
-      await platform.invokeMethod('openGallery');
-    } catch (e) {
-      print('Error opening gallery: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error opening gallery: $e')),
-        );
-      }
-    }
-  }
-
   Future<File> _addAnnotationsToImage(String imagePath) async {
     // Annotations are now embedded in the native Android code
     // This function is kept for compatibility but does nothing
@@ -547,37 +533,6 @@ class _CameraScreenState extends State<CameraScreen> {
                                     decoration: const BoxDecoration(
                                       shape: BoxShape.circle,
                                       color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          child: Center(
-                            child: Transform.translate(
-                              offset: const Offset(-94, 7),
-                              child: Semantics(
-                                label: 'Open gallery',
-                                button: true,
-                                child: GestureDetector(
-                                  onTap: _openGallery,
-                                  child: Container(
-                                    width: 56,
-                                    height: 56,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                          color: Colors.white, width: 2),
-                                      color: Colors.transparent,
-                                    ),
-                                    child: const Icon(
-                                      Icons.photo_library,
-                                      color: Colors.white,
-                                      size: 28,
                                     ),
                                   ),
                                 ),
