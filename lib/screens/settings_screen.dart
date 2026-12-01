@@ -52,6 +52,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await AnnotationSettings(_annotationItems).save(preferences);
   }
 
+  Future<void> _resetPhotoSequence() async {
+    final preferences = await SharedPreferences.getInstance();
+    await preferences.setInt('photo_sequence', 1);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Next photo number reset to 1')),
+    );
+  }
+
   Future<void> _openPrivacyPolicy() async {
     try {
       await _platform.invokeMethod<void>('openPrivacyPolicy');
@@ -168,6 +177,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        if (item.id == 'photo_sequence')
+                          TextButton(
+                            onPressed: _resetPhotoSequence,
+                            child: const Text('Reset'),
+                          ),
                         DropdownButton<AnnotationPlacement>(
                           value: item.placement,
                           underline: const SizedBox.shrink(),

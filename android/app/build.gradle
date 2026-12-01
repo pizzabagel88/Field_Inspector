@@ -48,7 +48,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.fieldinspector.app"
+        applicationId "com.fieldinspector_photos"
         minSdk 26
         targetSdk 36
         versionCode flutterVersionCode.toInteger()

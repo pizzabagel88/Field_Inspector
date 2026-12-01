@@ -19,4 +19,21 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     expect(preferences.getString('project_name'), 'Site A');
   });
+
+  testWidgets('photo sequence reset makes the next photo number one',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({'photo_sequence': 27});
+    await tester.pumpWidget(const MaterialApp(home: SettingsScreen()));
+    await tester.pumpAndSettle();
+
+    final resetButton = find.widgetWithText(TextButton, 'Reset');
+    await tester.ensureVisible(resetButton);
+    await tester.pumpAndSettle();
+    await tester.tap(resetButton);
+    await tester.pumpAndSettle();
+
+    final preferences = await SharedPreferences.getInstance();
+    expect(preferences.getInt('photo_sequence'), 1);
+    expect(find.text('Next photo number reset to 1'), findsOneWidget);
+  });
 }

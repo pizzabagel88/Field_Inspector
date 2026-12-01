@@ -123,9 +123,8 @@ This project is configured for Play Store release signing:
    - Back up your upload keystore and credentials securely. Google Play can reset an upload key after verification, but you should not rely on recovery.
 
 4. **Package Name**:
-   - Current package: `com.fieldinspector.app`
-   - Update in `android/app/build.gradle` if needed
-   - Also update MainActivity.kt package declaration
+   - Confirm the final `applicationId` in `android/app/build.gradle` before the first Play upload
+   - The Kotlin package and Android namespace can differ from the Play application ID
 
 For the current release checklist, see `PLAY_RELEASE.md`. `STORE_LISTING.md` contains draft marketing copy.
 
@@ -179,7 +178,7 @@ Camera permission is requested by the camera feature. Optional foreground locati
 - **Min SDK**: Android 8.0 (API 26)
 - **Build Tools**: Gradle 8.14.0, AGP 8.11.1, Kotlin 2.2.20
 - **Architecture**: Clean Architecture with separation of concerns
-- **Package Name**: com.fieldinspector.app
+- **Android Namespace**: com.fieldinspector.app (confirm the Play application ID in `android/app/build.gradle`)
 
 ### Key Dependencies
 

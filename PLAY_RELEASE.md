@@ -12,7 +12,9 @@ The policy currently describes a local-only app and an optional PayPal.Me link. 
 
 ## Protect and verify signing
 
-The Android application ID is `com.fieldinspector.app`. Confirm that it is final before the first Play upload. Release signing reads `android/key.properties` and its `storeFile` path relative to `android/`. Both the property file and keystore are ignored by Git. Back up the keystore and passwords securely; do not add them to the repository or paste them into support chats. The build refuses to use a debug key for release.
+**Resolve the application ID before the first Play upload.** The working copy of `android/app/build.gradle` currently sets `com.fieldinspector_photos`, while this repository's listing copy names `com.fieldinspector.app`. The application ID in the built bundle is the Play package identity. Choose the intended ID, update the listing and release notes to match, and keep it stable after publication. The Kotlin namespace and source package can remain `com.fieldinspector.app` independently of the application ID.
+
+Release signing reads `android/key.properties` and its `storeFile` path relative to `android/`. Both the property file and keystore are ignored by Git. Back up the keystore and passwords securely; do not add them to the repository or paste them into support chats. The build refuses to use a debug key for release.
 
 Increment the `+buildNumber` in `pubspec.yaml` for every subsequent Play upload. The first release currently uses `1.0.0+1`.
 
@@ -25,7 +27,9 @@ flutter test
 flutter build appbundle --release
 ```
 
-The expected file is `build/app/outputs/bundle/release/app-release.aab`. On this Windows machine, Flutter 3.47.1 additionally needs Android SDK Command-line Tools installed to verify native debug-symbol stripping after Gradle creates the AAB. In Android Studio, open **Tools → SDK Manager → SDK Tools**, check **Android SDK Command-line Tools (latest)**, apply, then run `flutter doctor -v` and the build again. Review/accept any Android SDK licenses yourself in Android Studio. Use **Play App Signing** when creating the app in Play Console.
+The expected file is `build/app/outputs/bundle/release/app-release.aab`. On this Windows machine, Flutter is configured to use a local JDK 17 because Android Studio's bundled Java 25.0.3 is incompatible with the project's Gradle 8.14 wrapper. A debug APK and signed release AAB built successfully with JDK 17. If Flutter loses that setting, run `flutter config --jdk-dir="<JDK 17 directory>"` and verify it with `flutter doctor -v`. Review and accept any outstanding Android SDK licenses locally. Use **Play App Signing** when creating the app in Play Console.
+
+Before upload, inspect the release AAB's final application ID, version code, target SDK, and merged permissions. Do not upload a bundle whose ID differs from the Play Console app.
 
 ## Check permissions and Data safety
 

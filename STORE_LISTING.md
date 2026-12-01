@@ -3,7 +3,7 @@
 ## App Information
 
 **App Name**: Field Inspector  
-**Package Name**: com.fieldinspector.app  
+**Package Name**: Confirm the final `applicationId` in `android/app/build.gradle` before entering this in Play Console.
 **Category**: Tools / Photography  
 **Content Rating**: Complete the Play Console questionnaire; do not assume a rating.
 
@@ -228,7 +228,7 @@ Consider adding in future versions:
 
 ## Submission Checklist
 
-- [ ] Package name updated (com.fieldinspector.app)
+- [ ] Package name matches the final Android `applicationId`
 - [ ] App name and description finalized
 - [ ] Screenshots created and uploaded
 - [ ] High-res icon created

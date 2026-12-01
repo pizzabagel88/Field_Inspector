@@ -12,16 +12,29 @@ New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
 $icon = [System.Drawing.Bitmap]::new(512, 512, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $graphics = [System.Drawing.Graphics]::FromImage($icon)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
-$graphics.Clear([System.Drawing.Color]::FromArgb(33, 150, 243))
-$whitePen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, 26)
+$graphics.Clear([System.Drawing.Color]::FromArgb(23, 50, 77))
+$graphics.ScaleTransform((512 / 108), (512 / 108))
+$whitePen = [System.Drawing.Pen]::new([System.Drawing.Color]::White, 5)
 $whitePen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
 $whitePen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-$graphics.DrawEllipse($whitePen, 113, 113, 286, 286)
-$graphics.DrawEllipse($whitePen, 173, 173, 166, 166)
-$graphics.DrawLine($whitePen, 113, 331, 72, 372)
-$graphics.DrawLine($whitePen, 399, 181, 440, 140)
+$whitePen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+$graphics.DrawLines($whitePen, [System.Drawing.PointF[]]@(
+    [System.Drawing.PointF]::new(43, 29), [System.Drawing.PointF]::new(31, 29), [System.Drawing.PointF]::new(31, 41)))
+$graphics.DrawLines($whitePen, [System.Drawing.PointF[]]@(
+    [System.Drawing.PointF]::new(65, 29), [System.Drawing.PointF]::new(77, 29), [System.Drawing.PointF]::new(77, 41)))
+$graphics.DrawLines($whitePen, [System.Drawing.PointF[]]@(
+    [System.Drawing.PointF]::new(31, 67), [System.Drawing.PointF]::new(31, 79), [System.Drawing.PointF]::new(43, 79)))
+$graphics.DrawLines($whitePen, [System.Drawing.PointF[]]@(
+    [System.Drawing.PointF]::new(77, 67), [System.Drawing.PointF]::new(77, 79), [System.Drawing.PointF]::new(65, 79)))
+$checkPen = [System.Drawing.Pen]::new([System.Drawing.Color]::FromArgb(88, 224, 196), 6)
+$checkPen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+$checkPen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+$checkPen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+$graphics.DrawLines($checkPen, [System.Drawing.PointF[]]@(
+    [System.Drawing.PointF]::new(42, 54), [System.Drawing.PointF]::new(51, 63), [System.Drawing.PointF]::new(68, 44)))
 $icon.Save((Join-Path $outputDir 'play-icon.png'), [System.Drawing.Imaging.ImageFormat]::Png)
 $whitePen.Dispose()
+$checkPen.Dispose()
 $graphics.Dispose()
 $icon.Dispose()
 

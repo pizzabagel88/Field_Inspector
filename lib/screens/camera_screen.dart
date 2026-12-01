@@ -524,33 +524,14 @@ class _CameraScreenState extends State<CameraScreen> {
                             iconSize: 32,
                           ),
                         ),
-                        // Center row with gallery and shutter
-                        Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              // Gallery button
-                              GestureDetector(
-                                onTap: _openGallery,
-                                child: Container(
-                                  width: 56,
-                                  height: 56,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: Colors.white, width: 2),
-                                    color: Colors.transparent,
-                                  ),
-                                  child: const Icon(
-                                    Icons.photo_library,
-                                    color: Colors.white,
-                                    size: 28,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 24),
-                              // Shutter button - centered
-                              GestureDetector(
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          child: Center(
+                            child: Semantics(
+                              label: 'Take photo',
+                              button: true,
+                              child: GestureDetector(
                                 onTap: _takePicture,
                                 child: Container(
                                   width: 70,
@@ -570,7 +551,38 @@ class _CameraScreenState extends State<CameraScreen> {
                                   ),
                                 ),
                               ),
-                            ],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          child: Center(
+                            child: Transform.translate(
+                              offset: const Offset(-94, 7),
+                              child: Semantics(
+                                label: 'Open gallery',
+                                button: true,
+                                child: GestureDetector(
+                                  onTap: _openGallery,
+                                  child: Container(
+                                    width: 56,
+                                    height: 56,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                          color: Colors.white, width: 2),
+                                      color: Colors.transparent,
+                                    ),
+                                    child: const Icon(
+                                      Icons.photo_library,
+                                      color: Colors.white,
+                                      size: 28,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ],

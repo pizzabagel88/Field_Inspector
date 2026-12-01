@@ -41,8 +41,12 @@ class MainActivity: FlutterActivity() {
                     result.error("INVALID_ARGUMENT", "Image path is null", null)
                 }
             } else if (call.method == "openGallery") {
-                openGalleryApp()
-                result.success(null)
+                try {
+                    openGalleryApp()
+                    result.success(null)
+                } catch (e: Exception) {
+                    result.error("OPEN_GALLERY_ERROR", "No gallery app could open images", null)
+                }
             } else if (call.method == "openPrivacyPolicy") {
                 try {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://pizzabagel88.github.io/Field_Inspector/privacy.html"))
@@ -220,14 +224,10 @@ class MainActivity: FlutterActivity() {
     }
 
     private fun openGalleryApp() {
-        try {
-            val intent = Intent(Intent.ACTION_VIEW).apply {
-                type = "image/*"
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            startActivity(intent)
-        } catch (e: Exception) {
-            e.printStackTrace()
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            type = "image/*"
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
         }
+        startActivity(intent)
     }
 }
