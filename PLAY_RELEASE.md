@@ -12,11 +12,11 @@ The policy currently describes a local-only app and an optional PayPal.Me link. 
 
 ## Protect and verify signing
 
-**Resolve the application ID before the first Play upload.** The working copy of `android/app/build.gradle` currently sets `com.fieldinspector_photos`, while this repository's listing copy names `com.fieldinspector.app`. The application ID in the built bundle is the Play package identity. Choose the intended ID, update the listing and release notes to match, and keep it stable after publication. The Kotlin namespace and source package can remain `com.fieldinspector.app` independently of the application ID.
+The confirmed Play package ID is `com.fieldinspector_photos` (target SDK 36). Play Console already has version code 1 on its internal-testing track, so the next signed bundle uses version code 2. Keep the package ID stable after publication. The Kotlin namespace and source package remain `com.fieldinspector.app` independently of the application ID.
 
 Release signing reads `android/key.properties` and its `storeFile` path relative to `android/`. Both the property file and keystore are ignored by Git. Back up the keystore and passwords securely; do not add them to the repository or paste them into support chats. The build refuses to use a debug key for release.
 
-Increment the `+buildNumber` in `pubspec.yaml` for every subsequent Play upload. The first release currently uses `1.0.0+1`.
+Increment the `+buildNumber` in `pubspec.yaml` for every subsequent Play upload. The current build uses `1.0.0+2`.
 
 Build from the `field_inspector` directory:
 
@@ -49,7 +49,7 @@ Capture screenshots from the actual installed app on a test device. Do not use m
 
 Automated tests cover saved annotation defaults, migration, order, and autosave. They do **not** prove physical camera, location, compass, MediaStore, or payment-link behavior. Test the release build on at least one physical phone and, if possible, Android 8, 13, and 16 devices. Specifically test permission approval/denial, no GPS signal, no compass, rotation, front/rear cameras, long notes, order/placement in both preview and saved photo, gallery visibility, sequential photos, and the privacy/tip links.
 
-Because this is a new **personal** Play developer account, run a closed test with at least **12 testers opted in continuously for 14 days**, then apply for production access in Play Console. Internal testing is useful first, but does not replace the closed test.
+If this is a **personal** Play developer account created after November 13, 2023, run a closed test with at least **12 testers opted in continuously for 14 days**, then apply for production access in Play Console. Internal testing is useful first, but does not replace the closed test for those accounts.
 
 ## Publish
 

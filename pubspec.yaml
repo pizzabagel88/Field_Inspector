@@ -1,7 +1,7 @@
 name: field_inspector
 description: Professional field inspection camera app with GPS, compass, and embedded annotations for documentation and project tracking.
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

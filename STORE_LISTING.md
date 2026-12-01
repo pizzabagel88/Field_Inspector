@@ -3,7 +3,7 @@
 ## App Information
 
 **App Name**: Field Inspector  
-**Package Name**: Confirm the final `applicationId` in `android/app/build.gradle` before entering this in Play Console.
+**Package Name**: `com.fieldinspector_photos`
 **Category**: Tools / Photography  
 **Content Rating**: Complete the Play Console questionnaire; do not assume a rating.
 
@@ -34,7 +34,7 @@ Field Inspector is a camera app designed for field work, documentation, and proj
 
 ### Gallery Integration
 - **Automatic Gallery Saving**: Photos save to device gallery in "Field Inspector" album
-- **Gallery Button**: Quick access to device gallery from camera screen
+- **Gallery Tab**: Quick access to the device gallery from the bottom navigation
 - **Camera Layout**: Centered shutter with Gallery in the bottom navigation
 
 ### Settings & Persistence
@@ -59,7 +59,7 @@ Field Inspector is a camera app designed for field work, documentation, and proj
 - **No Internet Required**: Core functionality works offline
 - **Local Storage Only**: Photos saved to device gallery
 - **No Analytics**: No tracking or data transmission
-- **Permissions**: Camera, location, and storage permissions required for functionality
+- **Permissions**: Camera; optional foreground location for GPS and elevation
 
 ## 📱 Technical Details
 
@@ -204,10 +204,10 @@ Before submitting, test on:
 
 ## Known Limitations
 
-- App requires device with camera and GPS
+- App requires a camera; GPS annotations require location services
 - Compass requires magnetometer sensor
 - Location services must be enabled for GPS
-- Gallery app must be installed for gallery button
+- A gallery app must be installed to open the Gallery tab
 - Minimum Android 8.0 required for adaptive icons
 
 ---
